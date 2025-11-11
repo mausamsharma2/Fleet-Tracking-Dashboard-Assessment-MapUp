@@ -1,0 +1,786 @@
+================================================================================
+                    FLEET TRACKING DASHBOARD - USER GUIDE
+================================================================================
+
+This comprehensive guide will walk you through every aspect of the Fleet 
+Tracking Dashboard application, from installation to advanced usage.
+
+================================================================================
+                            TABLE OF CONTENTS
+================================================================================
+
+1. INTRODUCTION
+2. SYSTEM REQUIREMENTS
+3. INSTALLATION & SETUP
+4. GETTING STARTED
+5. UNDERSTANDING THE INTERFACE
+6. FEATURES OVERVIEW
+7. DETAILED USAGE INSTRUCTIONS
+8. HOW THE SIMULATION WORKS
+9. UNDERSTANDING THE DATA
+10. TROUBLESHOOTING
+11. TIPS & BEST PRACTICES
+12. TECHNICAL DETAILS
+13. FREQUENTLY ASKED QUESTIONS
+
+================================================================================
+                            1. INTRODUCTION
+================================================================================
+
+The Fleet Tracking Dashboard is a real-time vehicle tracking and monitoring 
+application that simulates and visualizes multiple vehicle trips. It provides:
+
+- Real-time visualization of vehicle movements on an interactive map
+- Trip-level tracking with progress, speed, and distance metrics
+- Fleet-wide analytics with charts and KPIs
+- Playback controls to simulate trips at different speeds
+- Responsive design that works on desktop, tablet, and mobile devices
+
+This application is built using modern web technologies:
+- React.js for the user interface
+- Vite for fast development and building
+- Mapbox GL JS for interactive maps
+- Recharts for data visualization
+- Zustand for state management
+- Tailwind CSS for styling
+
+================================================================================
+                        2. SYSTEM REQUIREMENTS
+================================================================================
+
+MINIMUM REQUIREMENTS:
+- Operating System: Windows 10/11, macOS 10.15+, or Linux
+- Node.js: Version 16.0 or higher
+- npm: Version 7.0 or higher (comes with Node.js)
+- Web Browser: Chrome 90+, Firefox 88+, Safari 14+, or Edge 90+
+- RAM: 4GB minimum (8GB recommended)
+- Disk Space: 500MB for installation
+
+RECOMMENDED REQUIREMENTS:
+- Node.js: Version 18.0 or higher
+- RAM: 8GB or more
+- Modern web browser with JavaScript enabled
+- Internet connection (for Mapbox map tiles)
+
+OPTIONAL:
+- Mapbox account and access token (for full map functionality)
+- Git (for version control)
+
+================================================================================
+                      3. INSTALLATION & SETUP
+================================================================================
+
+STEP 1: VERIFY NODE.JS INSTALLATION
+-----------------------------------
+1. Open your terminal/command prompt
+2. Type: node --version
+3. You should see a version number (e.g., v18.17.0)
+4. If not installed, download from: https://nodejs.org/
+5. Also verify npm: npm --version
+
+STEP 2: NAVIGATE TO PROJECT DIRECTORY
+--------------------------------------
+1. Open terminal/command prompt
+2. Navigate to the project folder:
+   - Windows: cd "Fleet Tracking Dashboard"
+   - Mac/Linux: cd "Fleet Tracking Dashboard"
+3. Verify you're in the right directory (should see package.json)
+
+STEP 3: INSTALL DEPENDENCIES
+-----------------------------
+1. Run the installation command:
+   npm install
+
+2. Wait for installation to complete (may take 2-5 minutes)
+3. You should see "added X packages" message
+4. A "node_modules" folder will be created
+
+STEP 4: SETUP MAPBOX TOKEN (OPTIONAL BUT RECOMMENDED)
+------------------------------------------------------
+For the map to work properly, you need a Mapbox access token:
+
+1. Create a free account at: https://account.mapbox.com/
+2. Sign up or log in
+3. Go to "Access tokens" section
+4. Copy your default public token (starts with "pk.eyJ...")
+5. Create a file named ".env" in the project root directory
+6. Add this line to the .env file:
+   VITE_MAPBOX_ACCESS_TOKEN=your_token_here
+7. Replace "your_token_here" with your actual token
+8. Save the file
+
+NOTE: Without a token, the map may not load properly, but other features 
+      will still work.
+
+STEP 5: VERIFY INSTALLATION
+---------------------------
+1. Run: npm run dev
+2. You should see a message like: "Local: http://localhost:5173"
+3. Open that URL in your browser
+4. You should see the dashboard interface
+
+If you see errors, refer to the TROUBLESHOOTING section.
+
+================================================================================
+                          4. GETTING STARTED
+================================================================================
+
+FIRST TIME LAUNCH:
+------------------
+1. Start the development server: npm run dev
+2. Open your browser to the URL shown (usually http://localhost:5173)
+3. You should see:
+   - Header with "Fleet Tracking Dashboard" title
+   - Playback controls at the top
+   - Sidebar on the left showing trip list
+   - Map in the center
+   - Metrics panel at the bottom
+
+INITIAL STATE:
+--------------
+- The dashboard loads with 5 sample trips
+- All vehicles are at their starting positions
+- No simulation is running yet
+- All metrics show initial values (mostly zeros)
+
+YOUR FIRST SIMULATION:
+----------------------
+1. Click the green "Play" button in the playback controls
+2. Watch as vehicles start moving on the map
+3. Observe the metrics updating in real-time
+4. Check the sidebar to see trip progress
+5. Click "Pause" to stop the simulation
+6. Click "Play" again to resume
+
+================================================================================
+                     5. UNDERSTANDING THE INTERFACE
+================================================================================
+
+THE DASHBOARD LAYOUT:
+---------------------
+The dashboard is divided into 5 main sections:
+
+┌─────────────────────────────────────────────────────────────┐
+│ HEADER: Fleet Tracking Dashboard + Live Status Indicator    │
+├──────────┬──────────────────────────────────────────────────┤
+│          │ PLAYBACK CONTROLS: Play/Pause/Restart/Speed     │
+├──────────┼──────────────────────────────────────────────────┤
+│ SIDEBAR  │                                                  │
+│ (Trips)  │              MAP VIEW                            │
+│          │        (Vehicle Tracking)                        │
+│          │                                                  │
+├──────────┴──────────────────────────────────────────────────┤
+│ METRICS PANEL: Charts, KPIs, Fleet Statistics               │
+└─────────────────────────────────────────────────────────────┘
+
+SECTION 1: HEADER
+-----------------
+Location: Top of the page
+Contains:
+- Application title: "Fleet Tracking Dashboard"
+- Subtitle: "Real-time vehicle monitoring and analytics"
+- Live status indicator (green pulsing dot)
+
+SECTION 2: PLAYBACK CONTROLS
+-----------------------------
+Location: Below header, above main content
+Contains:
+- Play/Pause button (green when paused, yellow when playing)
+- Restart button (gray, resets simulation)
+- Speed selector buttons: 1×, 2×, 5×, 10×
+- Event counter: Shows current event number
+
+SECTION 3: SIDEBAR (TRIP LIST)
+-------------------------------
+Location: Left side of the screen
+Contains:
+- List of all trips (5 trips by default)
+- Each trip card shows:
+  * Trip name and ID
+  * Current status badge (Active/Completed/Cancelled/Stopped)
+  * Progress bar (0-100%)
+  * Distance traveled
+  * Current speed
+  * "Focus on Map" button
+
+SECTION 4: MAP VIEW
+-------------------
+Location: Center of the screen
+Contains:
+- Interactive Mapbox map
+- Vehicle markers (colored circles):
+  * Blue = Active/Moving
+  * Green = Completed
+  * Red = Cancelled
+  * Yellow = Stopped
+- Route lines showing vehicle paths
+- Map controls (zoom, rotate, pan)
+- Legend in top-left corner
+
+SECTION 5: METRICS PANEL
+------------------------
+Location: Bottom of the screen
+Contains:
+- 6 metric cards:
+  * Total Trips
+  * Active Trips
+  * Completed Trips
+  * Cancelled Trips
+  * Average Speed
+  * Total Distance
+- 2 charts:
+  * Pie Chart: Trip Status Distribution
+  * Line Chart: Average Fleet Speed Over Time
+
+================================================================================
+                        6. FEATURES OVERVIEW
+================================================================================
+
+FEATURE 1: REAL-TIME SIMULATION
+--------------------------------
+- Simulates vehicle movements based on event data
+- Processes events chronologically (sorted by timestamp)
+- Updates vehicle positions in real-time
+- Supports multiple playback speeds
+- Can be paused and resumed at any time
+
+FEATURE 2: INTERACTIVE MAP
+---------------------------
+- Shows all vehicles on a single map
+- Color-coded markers based on vehicle status
+- Displays route paths as vehicles move
+- Click markers to see vehicle details
+- Pan, zoom, and rotate the map
+- Focus on specific vehicles
+
+FEATURE 3: TRIP MANAGEMENT
+---------------------------
+- View all trips in the sidebar
+- See real-time progress for each trip
+- Monitor distance traveled and current speed
+- Filter trips by status (via visual indicators)
+- Focus map on specific trips
+
+FEATURE 4: FLEET ANALYTICS
+---------------------------
+- Real-time fleet-wide metrics
+- Visual charts for data analysis
+- Historical speed tracking
+- Status distribution visualization
+- Aggregate statistics
+
+FEATURE 5: PLAYBACK CONTROLS
+------------------------------
+- Play: Start simulation
+- Pause: Stop simulation
+- Restart: Reset to beginning
+- Speed: Adjust playback speed (1×, 2×, 5×, 10×)
+
+FEATURE 6: RESPONSIVE DESIGN
+-----------------------------
+- Works on desktop computers
+- Adapts to tablet screens
+- Mobile-friendly layout
+- Touch-friendly controls
+
+================================================================================
+                   7. DETAILED USAGE INSTRUCTIONS
+================================================================================
+
+HOW TO START A SIMULATION:
+---------------------------
+1. Ensure the dashboard is loaded (you should see 5 trips in the sidebar)
+2. Locate the playback controls (below the header)
+3. Click the green "Play" button
+4. The button will turn yellow and show "Pause"
+5. Watch vehicles start moving on the map
+6. Metrics will update in real-time
+
+HOW TO PAUSE A SIMULATION:
+---------------------------
+1. While simulation is running, click the yellow "Pause" button
+2. All vehicles will stop moving
+3. Metrics will freeze at current values
+4. The button will turn green and show "Play"
+5. Click "Play" again to resume from where you paused
+
+HOW TO RESTART A SIMULATION:
+-----------------------------
+1. Click the gray "Restart" button
+2. All vehicles will return to their starting positions
+3. All metrics will reset to zero
+4. The simulation will automatically start playing
+5. Event counter will reset to 1
+
+HOW TO CHANGE PLAYBACK SPEED:
+------------------------------
+1. Locate the speed buttons (1×, 2×, 5×, 10×)
+2. Click on your desired speed
+3. The selected speed will be highlighted in blue
+4. Simulation will immediately adjust to new speed
+5. Higher speeds process events faster
+
+SPEED EXPLANATIONS:
+- 1×: Normal speed (1 second per event)
+- 2×: Double speed (0.5 seconds per event)
+- 5×: Five times speed (0.2 seconds per event)
+- 10×: Ten times speed (0.1 seconds per event)
+
+HOW TO FOCUS ON A SPECIFIC TRIP:
+---------------------------------
+1. Scroll through the trip list in the sidebar
+2. Find the trip you want to focus on
+3. Click the blue "Focus on Map" button on that trip card
+4. The map will smoothly zoom and pan to that vehicle
+5. The focus will automatically clear after 1.5 seconds
+
+HOW TO VIEW VEHICLE DETAILS:
+-----------------------------
+1. On the map, click any vehicle marker (colored circle)
+2. A popup will appear showing:
+   - Trip name
+   - Current status
+   - Current speed
+3. Click outside the popup to close it
+
+HOW TO INTERACT WITH THE MAP:
+------------------------------
+- Pan: Click and drag the map
+- Zoom In: Double-click, scroll wheel up, or use + button
+- Zoom Out: Scroll wheel down or use - button
+- Rotate: Hold Ctrl (Cmd on Mac) and drag
+- Reset: Use the navigation controls in top-right
+
+HOW TO READ THE METRICS:
+------------------------
+METRIC CARDS:
+- Total Trips: Number of trips in the system (always 5)
+- Active Trips: Trips currently in progress
+- Completed Trips: Trips that finished successfully
+- Cancelled Trips: Trips that were cancelled
+- Average Speed: Average speed of all moving vehicles
+- Total Distance: Sum of all distances traveled
+
+CHARTS:
+- Pie Chart: Shows percentage distribution of trip statuses
+- Line Chart: Shows how average fleet speed changes over time
+
+HOW TO READ THE SIDEBAR:
+------------------------
+Each trip card shows:
+- Trip Name: Descriptive name (e.g., "Delivery Route A")
+- Trip ID: Unique identifier (e.g., "T1")
+- Status Badge: Color-coded status indicator
+- Progress Bar: Visual representation of trip completion (0-100%)
+- Distance: Total distance traveled so far
+- Speed: Current speed of the vehicle
+- Focus Button: Click to center map on this vehicle
+
+STATUS COLORS:
+- Blue = Active/Moving
+- Green = Completed
+- Red = Cancelled
+- Yellow = Stopped
+
+================================================================================
+                     8. HOW THE SIMULATION WORKS
+================================================================================
+
+DATA STRUCTURE:
+---------------
+Each trip contains multiple events. Each event has:
+- Timestamp: When the event occurred
+- Location: Latitude and longitude coordinates
+- Speed: Vehicle speed at that moment (km/h)
+- Status: Current state (moving, stopped, completed, cancelled)
+
+EVENT PROCESSING:
+-----------------
+1. All events from all trips are collected
+2. Events are sorted by timestamp (chronological order)
+3. Events are processed one by one in sequence
+4. Each event updates the corresponding vehicle's position
+5. Metrics are recalculated after each batch of events
+
+SIMULATION TIMING:
+------------------
+- Base interval: 1000ms (1 second) for 1× speed
+- At 2× speed: 500ms per event
+- At 5× speed: 200ms per event
+- At 10× speed: 100ms per event
+
+EXAMPLE TIMELINE:
+-----------------
+Event 1: T1 starts at 08:00:00 (speed: 0, status: stopped)
+Event 2: T2 starts at 08:02:00 (speed: 0, status: stopped)
+Event 3: T1 moves at 08:05:00 (speed: 25, status: moving)
+Event 4: T2 moves at 08:07:00 (speed: 30, status: moving)
+... and so on
+
+The simulation processes these in order, regardless of which trip they belong to.
+
+METRICS UPDATES:
+----------------
+- Fleet metrics recalculate every 5 events
+- Speed history updates every 5 events
+- Vehicle positions update with every event
+- UI updates are batched for performance
+
+================================================================================
+                       9. UNDERSTANDING THE DATA
+================================================================================
+
+SAMPLE DATA STRUCTURE:
+----------------------
+The application comes with 5 sample trips:
+
+TRIP 1: "Delivery Route A" (T1)
+- Starts at 08:00:00
+- 7 events total
+- Status: Active → Completed
+- Location: Bangalore area
+
+TRIP 2: "Service Call B" (T2)
+- Starts at 08:02:00
+- 6 events total
+- Status: Active → Completed
+- Location: Bangalore area
+
+TRIP 3: "Express Delivery C" (T3)
+- Starts at 08:01:00
+- 5 events total
+- Status: Active → Cancelled
+- Location: Bangalore area
+
+TRIP 4: "Maintenance Route D" (T4)
+- Starts at 08:03:00
+- 6 events total
+- Status: Active → Completed
+- Location: Bangalore area
+
+TRIP 5: "Emergency Response E" (T5)
+- Starts at 08:04:00
+- 5 events total
+- Status: Active → Completed
+- Location: Bangalore area
+
+EVENT STATUSES:
+---------------
+- "stopped": Vehicle is not moving (speed = 0)
+- "moving": Vehicle is in motion (speed > 0)
+- "completed": Trip finished successfully
+- "cancelled": Trip was cancelled
+
+LOCATION DATA:
+--------------
+- Coordinates use latitude and longitude
+- Default center: Bangalore, India (12.9716°N, 77.5946°E)
+- All sample trips are in the Bangalore area
+- Coordinates are in decimal degrees format
+
+TIMESTAMP FORMAT:
+-----------------
+- Format: ISO 8601 (e.g., "2025-11-08T08:00:00Z")
+- All times are in UTC
+- Events span approximately 30 minutes
+- Events are spaced 3-5 minutes apart
+
+================================================================================
+                         10. TROUBLESHOOTING
+================================================================================
+
+PROBLEM: Application won't start
+---------------------------------
+SYMPTOMS: npm run dev shows errors
+SOLUTIONS:
+1. Verify Node.js is installed: node --version
+2. Verify npm is installed: npm --version
+3. Delete node_modules folder and package-lock.json
+4. Run: npm install (fresh install)
+5. Check for error messages in terminal
+
+PROBLEM: Map not loading
+-------------------------
+SYMPTOMS: Map shows error message or blank area
+SOLUTIONS:
+1. Check if .env file exists in project root
+2. Verify VITE_MAPBOX_ACCESS_TOKEN is set correctly
+3. Get a new token from https://account.mapbox.com/
+4. Ensure token starts with "pk.eyJ"
+5. Restart the development server after changing .env
+6. Check browser console for specific error messages
+
+PROBLEM: Simulation not starting
+---------------------------------
+SYMPTOMS: Clicking Play does nothing
+SOLUTIONS:
+1. Check browser console for errors (F12)
+2. Verify trips.json file exists in src/data/
+3. Ensure data is loaded (check sidebar for trips)
+4. Try refreshing the page
+5. Check if JavaScript is enabled in browser
+
+PROBLEM: Vehicles not moving
+----------------------------
+SYMPTOMS: Play button works but vehicles stay in place
+SOLUTIONS:
+1. Check if events are being processed (watch event counter)
+2. Verify vehicle positions are updating (check sidebar)
+3. Try restarting the simulation
+4. Check browser console for errors
+5. Ensure map is properly initialized
+
+PROBLEM: Metrics not updating
+------------------------------
+SYMPTOMS: Charts and numbers stay at zero
+SOLUTIONS:
+1. Wait for simulation to process a few events
+2. Metrics update every 5 events, not every event
+3. Check if vehicles are actually moving
+4. Try restarting the simulation
+5. Verify data structure in trips.json
+
+PROBLEM: Slow performance
+-------------------------
+SYMPTOMS: Application is laggy or unresponsive
+SOLUTIONS:
+1. Reduce playback speed (use 1× instead of 10×)
+2. Close other browser tabs
+3. Check browser DevTools Performance tab
+4. Ensure you have sufficient RAM
+5. Try a different browser
+
+PROBLEM: Build fails
+--------------------
+SYMPTOMS: npm run build shows errors
+SOLUTIONS:
+1. Check for syntax errors in code
+2. Verify all dependencies are installed
+3. Check Node.js version (should be 16+)
+4. Delete node_modules and reinstall
+5. Check error messages for specific issues
+
+PROBLEM: Port already in use
+----------------------------
+SYMPTOMS: "Port 5173 is already in use"
+SOLUTIONS:
+1. Close other applications using port 5173
+2. Kill the process: 
+   - Windows: netstat -ano | findstr :5173, then taskkill /PID <pid> /F
+   - Mac/Linux: lsof -ti:5173 | xargs kill
+3. Use a different port: npm run dev -- --port 3000
+
+PROBLEM: CORS errors
+--------------------
+SYMPTOMS: Browser console shows CORS errors
+SOLUTIONS:
+1. This usually relates to Mapbox API
+2. Verify your Mapbox token is valid
+3. Check Mapbox account for usage limits
+4. Ensure token has correct permissions
+
+================================================================================
+                     11. TIPS & BEST PRACTICES
+================================================================================
+
+PERFORMANCE TIPS:
+-----------------
+1. Use lower playback speeds (1× or 2×) for smoother experience
+2. Close unnecessary browser tabs
+3. Use Chrome or Firefox for best performance
+4. Don't run multiple instances simultaneously
+5. Clear browser cache if experiencing issues
+
+USAGE TIPS:
+-----------
+1. Start with 1× speed to understand the flow
+2. Use "Focus on Map" to track specific vehicles
+3. Monitor metrics panel for fleet-wide insights
+4. Use pause frequently to examine specific moments
+5. Restart simulation to see full trip cycles
+
+DATA MANAGEMENT:
+----------------
+1. Backup trips.json before modifying
+2. Keep event timestamps in chronological order
+3. Ensure all events have valid coordinates
+4. Test with small datasets before adding many trips
+5. Validate JSON syntax before saving
+
+DEVELOPMENT TIPS:
+-----------------
+1. Use browser DevTools to inspect state
+2. Check React DevTools for component state
+3. Monitor network tab for API calls
+4. Use console.log for debugging
+5. Test on different browsers
+
+DEPLOYMENT TIPS:
+----------------
+1. Set environment variables in deployment platform
+2. Test production build locally first
+3. Verify Mapbox token works in production
+4. Check build output for warnings
+5. Monitor deployment logs for errors
+
+================================================================================
+                        12. TECHNICAL DETAILS
+================================================================================
+
+TECHNOLOGY STACK:
+-----------------
+- React 18.2: UI framework
+- Vite 5.0: Build tool and dev server
+- Mapbox GL JS 3.0: Map rendering
+- Recharts 2.10: Chart library
+- Zustand 4.4: State management
+- Tailwind CSS 3.4: Styling framework
+
+ARCHITECTURE:
+-------------
+- Component-based architecture
+- Centralized state management (Zustand)
+- Custom hooks for simulation logic
+- Utility functions for data processing
+- Separation of concerns
+
+STATE STRUCTURE:
+----------------
+- isPlaying: Boolean (simulation running)
+- playbackSpeed: Number (1, 2, 5, or 10)
+- currentTimeIndex: Number (current event index)
+- trips: Array (all trip data)
+- allEvents: Array (flattened, sorted events)
+- vehiclePositions: Object (current position per trip)
+- fleetMetrics: Object (aggregate statistics)
+- speedHistory: Array (historical speed data)
+
+DATA FLOW:
+----------
+1. trips.json loaded on app mount
+2. Data processed into events array
+3. Events sorted by timestamp
+4. Simulation processes events sequentially
+5. Each event updates vehicle position
+6. Metrics recalculated periodically
+7. UI updates reactively
+
+PERFORMANCE OPTIMIZATIONS:
+--------------------------
+- Batched state updates
+- Memoized calculations
+- Efficient re-renders
+- Debounced metric updates
+- Optimized map rendering
+
+BUILD PROCESS:
+--------------
+1. Vite bundles all code
+2. Tailwind CSS is processed
+3. Assets are optimized
+4. Code is minified
+5. Output in dist/ folder
+
+================================================================================
+                  13. FREQUENTLY ASKED QUESTIONS
+================================================================================
+
+Q: Do I need a Mapbox account?
+A: Not required, but recommended. Without it, the map won't load properly, 
+   but other features work.
+
+Q: Can I add more trips?
+A: Yes! Edit src/data/trips.json and add more trip objects following the 
+   same structure.
+
+Q: How do I change the map location?
+A: Edit the coordinates in trips.json. The map will automatically adjust 
+   to show all vehicles.
+
+Q: Can I use my own data?
+A: Yes! Replace trips.json with your own data, ensuring it follows the 
+   same JSON structure.
+
+Q: What browsers are supported?
+A: Modern browsers: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+
+Q: Can I deploy this online?
+A: Yes! Use Vercel, Netlify, or any static hosting service. Remember to 
+   set environment variables.
+
+Q: How do I stop the simulation?
+A: Click the "Pause" button. To reset, click "Restart".
+
+Q: Why are metrics zero?
+A: Metrics update every 5 events. Wait for the simulation to process a few 
+   events, or check if simulation is actually running.
+
+Q: Can I change playback speeds?
+A: Yes, use the speed buttons (1×, 2×, 5×, 10×) in the playback controls.
+
+Q: How do I focus on a specific vehicle?
+A: Click "Focus on Map" button on any trip card in the sidebar.
+
+Q: What do the marker colors mean?
+A: Blue = Active/Moving, Green = Completed, Red = Cancelled, Yellow = Stopped
+
+Q: Can I export the data?
+A: The data is in src/data/trips.json. You can copy this file or modify 
+   the code to add export functionality.
+
+Q: How accurate is the simulation?
+A: The simulation processes events in exact chronological order based on 
+   timestamps. Speed is simulated based on playback speed setting.
+
+Q: What if I get errors?
+A: Check the Troubleshooting section (Section 10) for common issues and 
+   solutions.
+
+Q: Can I customize the colors?
+A: Yes! Edit the Tailwind CSS classes in components or modify 
+   tailwind.config.js.
+
+Q: How do I build for production?
+A: Run: npm run build. The output will be in the dist/ folder.
+
+Q: Is this application free to use?
+A: Yes, the application code is free. Mapbox has a free tier with usage 
+   limits.
+
+Q: Can I use this commercially?
+A: Check the license in the project. The code is typically open source, 
+   but verify licensing terms.
+
+Q: How do I update dependencies?
+A: Run: npm update. Check package.json for version constraints.
+
+Q: What if the map doesn't load?
+A: Check your Mapbox token, ensure .env file is correct, and verify 
+   internet connection.
+
+================================================================================
+                              CONCLUSION
+================================================================================
+
+This Fleet Tracking Dashboard is a powerful tool for visualizing and 
+monitoring vehicle trips in real-time. With this guide, you should be able 
+to:
+
+✓ Install and set up the application
+✓ Understand all features and components
+✓ Use the simulation effectively
+✓ Troubleshoot common issues
+✓ Customize and extend the application
+
+For additional help:
+- Check the README.md file
+- Review the code comments
+- Consult the official documentation of used libraries
+- Check browser console for error messages
+
+Happy tracking!
+
+================================================================================
+                           END OF USER GUIDE
+================================================================================
+

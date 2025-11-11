@@ -1,0 +1,277 @@
+[
+  {
+    "tripId": "T1",
+    "tripName": "Cross-Country Long Haul",
+    "status": "active",
+    "events": [
+      {
+        "timestamp": "2025-01-15T08:00:00Z",
+        "location": { "lat": 40.7128, "lng": -74.0060 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:05:00Z",
+        "location": { "lat": 40.7135, "lng": -74.0065 },
+        "speed": 25,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:10:00Z",
+        "location": { "lat": 40.7145, "lng": -74.0075 },
+        "speed": 55,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:15:00Z",
+        "location": { "lat": 40.7160, "lng": -74.0090 },
+        "speed": 65,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:20:00Z",
+        "location": { "lat": 40.7180, "lng": -74.0110 },
+        "speed": 70,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:25:00Z",
+        "location": { "lat": 40.7200, "lng": -74.0130 },
+        "speed": 68,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:30:00Z",
+        "location": { "lat": 40.7225, "lng": -74.0155 },
+        "speed": 72,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:35:00Z",
+        "location": { "lat": 40.7250, "lng": -74.0180 },
+        "speed": 70,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:40:00Z",
+        "location": { "lat": 40.7280, "lng": -74.0210 },
+        "speed": 65,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:45:00Z",
+        "location": { "lat": 40.7310, "lng": -74.0240 },
+        "speed": 0,
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "tripId": "T2",
+    "tripName": "Urban Dense Delivery",
+    "status": "active",
+    "events": [
+      {
+        "timestamp": "2025-01-15T08:02:00Z",
+        "location": { "lat": 34.0522, "lng": -118.2437 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:07:00Z",
+        "location": { "lat": 34.0530, "lng": -118.2440 },
+        "speed": 15,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:12:00Z",
+        "location": { "lat": 34.0540, "lng": -118.2450 },
+        "speed": 20,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:17:00Z",
+        "location": { "lat": 34.0550, "lng": -118.2460 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:22:00Z",
+        "location": { "lat": 34.0560, "lng": -118.2470 },
+        "speed": 25,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:27:00Z",
+        "location": { "lat": 34.0570, "lng": -118.2480 },
+        "speed": 18,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:32:00Z",
+        "location": { "lat": 34.0580, "lng": -118.2490 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:37:00Z",
+        "location": { "lat": 34.0590, "lng": -118.2500 },
+        "speed": 22,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:42:00Z",
+        "location": { "lat": 34.0600, "lng": -118.2510 },
+        "speed": 0,
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "tripId": "T3",
+    "tripName": "Mountain Route Cancelled",
+    "status": "active",
+    "events": [
+      {
+        "timestamp": "2025-01-15T08:01:00Z",
+        "location": { "lat": 39.7392, "lng": -104.9903 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:06:00Z",
+        "location": { "lat": 39.7400, "lng": -104.9910 },
+        "speed": 30,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:11:00Z",
+        "location": { "lat": 39.7410, "lng": -104.9920 },
+        "speed": 35,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:16:00Z",
+        "location": { "lat": 39.7420, "lng": -104.9930 },
+        "speed": 25,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:21:00Z",
+        "location": { "lat": 39.7430, "lng": -104.9940 },
+        "speed": 0,
+        "status": "cancelled"
+      }
+    ]
+  },
+  {
+    "tripId": "T4",
+    "tripName": "Southern Technical Issues",
+    "status": "active",
+    "events": [
+      {
+        "timestamp": "2025-01-15T08:03:00Z",
+        "location": { "lat": 33.4484, "lng": -112.0740 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:08:00Z",
+        "location": { "lat": 33.4490, "lng": -112.0745 },
+        "speed": 40,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:13:00Z",
+        "location": { "lat": 33.4500, "lng": -112.0755 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:18:00Z",
+        "location": { "lat": 33.4510, "lng": -112.0765 },
+        "speed": 35,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:23:00Z",
+        "location": { "lat": 33.4520, "lng": -112.0775 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:28:00Z",
+        "location": { "lat": 33.4530, "lng": -112.0785 },
+        "speed": 45,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:33:00Z",
+        "location": { "lat": 33.4540, "lng": -112.0795 },
+        "speed": 50,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:38:00Z",
+        "location": { "lat": 33.4550, "lng": -112.0805 },
+        "speed": 0,
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "tripId": "T5",
+    "tripName": "Regional Logistics",
+    "status": "active",
+    "events": [
+      {
+        "timestamp": "2025-01-15T08:04:00Z",
+        "location": { "lat": 41.8781, "lng": -87.6298 },
+        "speed": 0,
+        "status": "stopped"
+      },
+      {
+        "timestamp": "2025-01-15T08:09:00Z",
+        "location": { "lat": 41.8790, "lng": -87.6305 },
+        "speed": 30,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:14:00Z",
+        "location": { "lat": 41.8800, "lng": -87.6315 },
+        "speed": 45,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:19:00Z",
+        "location": { "lat": 41.8810, "lng": -87.6325 },
+        "speed": 50,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:24:00Z",
+        "location": { "lat": 41.8820, "lng": -87.6335 },
+        "speed": 55,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:29:00Z",
+        "location": { "lat": 41.8830, "lng": -87.6345 },
+        "speed": 48,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:34:00Z",
+        "location": { "lat": 41.8840, "lng": -87.6355 },
+        "speed": 52,
+        "status": "moving"
+      },
+      {
+        "timestamp": "2025-01-15T08:39:00Z",
+        "location": { "lat": 41.8850, "lng": -87.6365 },
+        "speed": 0,
+        "status": "completed"
+      }
+    ]
+  }
+]
